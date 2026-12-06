@@ -15,7 +15,8 @@ class Blockchain:
     def __init__(self):
         self.chain = []
         self.create_block(proof = 1, previous_hash = '0')
-        
+
+    #create a block and add it to the chain    
     def create_block(self, proof, previous_hash):
         block = {'index': len(self.chain) + 1,
                  'timestamp': str(datetime.datetime.now()),
@@ -26,7 +27,8 @@ class Blockchain:
     
     def get_previous_block(self):
         return self.chain[-1]
-    
+
+    #Proof of Work
     def proof_of_work(self, previous_proof):
         new_proof = 1
         check_proof = False
